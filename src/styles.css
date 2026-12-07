@@ -1,0 +1,77 @@
+/* Tailwind v4: import base components here */
+
+/* If using Tailwind CSS v4, the directives below may not be needed — Tailwind
+   v4 uses @import or @layer at the source level. Keep for compatibility. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom design tokens for Velmora Vintage B2B prototype */
+:root {
+  --bg: #f2efe9;
+  --surface: #f8f6f1;
+  --surface-2: #e9e5dd;
+  --line: #ddd8ce;
+  --line-strong: #c9c3b7;
+  --fg: #141311;
+  --muted: #6a665e;
+  --faint: #9c978d;
+  --accent: #2f3bff;
+}
+
+body {
+  font-family: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide the scrollbar but keep scrolling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--line-strong);
+}
+
+/* Smooth transitions */
+* {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 150ms;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Display type utility */
+.font-display {
+  font-family: 'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  font-variation-settings: 'opsz' 96, 'wdth' 100;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+/* Scrollbar overlay for cards */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 9999px;
+}
